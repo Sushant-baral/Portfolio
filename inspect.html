@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sushant Baral</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="touchup.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="pad" aria-hidden="true"></canvas>
+<nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#photos">Photos</a><a href="#book">Book</a><a href="#contact">Say hi</a><a href="#wall">Leave a doodle</a><button class="box" id="flip">Flip colors</button></nav>
+<header>
+<div>
+<p>hello! my name is</p>
+<h1 id="name">Sushant Baral</h1>
+<svg class="under draw" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C90 4 210 6 396 10 C300 14 180 16 60 21"/></svg>
+<p id="type">I take pictures.</p>
+<p class="bio">I'm Sushant. I take photos, write, and code. Most of my projects start because I need something myself, and if it helps someone else too, even better.</p>
+<div class="links" data-links></div>
+</div>
+<svg class="guy draw" viewBox="0 0 220 220" role="img" aria-label="Doodle of a person at a laptop">
+<path pathLength="1" d="M110 25 c-27 0-38 22-34 43 c5 26 54 32 66 4 c9-24-6-48-36-47"/>
+<path pathLength="1" d="M82 40 q8-30 24-18 q10-20 20-2 q20-6 14 20"/>
+<path pathLength="1" d="M97 57 v4 M124 57 v4 M96 74 q15 12 29-1"/>
+<path pathLength="1" d="M92 92 C70 105 62 140 60 170 M128 92 C150 105 158 140 160 170"/>
+<path pathLength="1" d="M68 130 h86 l-8 45 h-70 Z M40 176 q75 6 142-1"/>
+<path pathLength="1" d="M176 40 l5 14 15 2-12 9 4 15-12-8-13 8 4-14-11-10 15-1Z M24 100 q12-14 20 0 t18 0"/>
+</svg>
+</header>
+
+<section id="projects">
+<h2>Things I made</h2>
+<p class="note" id="pnote">Press Inspect to see what a project does and how it looks.</p>
+<div class="grid" id="repos"></div>
+</section>
+
+<section id="photos">
+<h2>Stuff I saw</h2>
+<p class="note">Drag the prints around. Tap one to see it bigger and read its story.</p>
+<div id="gallery"></div>
+<button class="box" id="openarchive" type="button">Open the photo archive</button>
+</section>
+
+<section id="book">
+<div class="book" tabindex="0" aria-label="Book cover, hover or tap to open">
+<div class="pages" id="excerpt"><p>"We just happen to be present in the present."</p><p>"Maybe I'm just a thought, maybe I'm not. No one knows, and no one will."</p><p>"Perhaps the freedom isn't in finding the ultimate answer, but in no longer needing one."</p></div>
+<div class="cover"><h3 id="btitle">CRITIC</h3><p>in development</p></div>
+</div>
+<div class="about">
+<h2>The book I'm writing</h2>
+<p id="blurb">An ongoing exploration of existence, human beliefs, desire, identity and the things we accept without questioning. A personal philosophy project built around examining life from different perspectives without claiming to possess the ultimate truth.</p>
+<div class="bar box"><i id="fill"></i></div>
+<p class="note" id="progress">Progress: 15%, in development</p>
+<button class="box" id="openbook" type="button">Step into CRITIC</button>
+</div>
+</section>
+
+<section id="contact">
+<h2>Say hi!</h2>
+<p class="note">Psst, you can doodle on this page. Just move your mouse or finger.</p>
+<div class="links" data-links></div>
+</section>
+<section id="wall">
+<h2>Leave your mark</h2>
+<p class="note">You made it to the end. Draw a doodle or sign your name.</p>
+<canvas id="sketch" class="box" width="400" height="260" aria-label="Drawing area"></canvas>
+<div class="tools">
+<input id="who" class="box" maxlength="30" placeholder="Your name (optional)" aria-label="Your name">
+<button class="box" id="wipe" type="button">Start over</button>
+<button class="box" id="pin" type="button">Pin it</button>
+</div>
+<p class="note" id="wmsg" role="status"></p>
+<h3>Visitors' wall</h3>
+<div id="marks"></div>
+<button id="eye" type="button" aria-label="A small eye">◉</button>
+</section>
+<dialog id="archive" class="box" aria-label="Photo archive"><button class="box close" type="button">Close</button><h3>Photo archive</h3><div id="agrid"></div></dialog>
+<dialog id="photo" class="box"><button class="box close" type="button">Close</button><div id="pbig"></div><h3 id="pcap"></h3><p id="pstory"></p></dialog>
+<dialog id="critic" aria-label="CRITIC"><button class="box close" type="button">Close</button><h2>CRITIC</h2><div id="lines" aria-live="polite"></div><button class="box" id="next" type="button">Next line</button></dialog>
+<dialog id="secret" class="box"><button class="box close" type="button">Close</button><h3>You found it.</h3><p id="hidden"></p></dialog>
+<dialog id="peek" class="box" aria-labelledby="ptitle"><button class="box" id="pclose">Close</button><h3 id="ptitle"></h3><p id="pmeta" class="note"></p><div id="pshow"></div><p id="pabout"></p><div class="links" id="plinks"></div></dialog>
+<dialog id="owner" class="box">
+<button class="box close" type="button">Close</button>
+<h3>Owner room</h3>
+<form id="add">
+<select id="kind" class="box" aria-label="What to add"><option value="project">Project</option><option value="photo">Photo</option><option value="line">Book line</option></select>
+<input id="atitle" class="box" placeholder="Title or caption" aria-label="Title or caption">
+<textarea id="atext" class="box" rows="3" placeholder="Description, story or book line" aria-label="Text"></textarea>
+<input id="alink" class="box" type="url" placeholder="Project link (optional)" aria-label="Project link">
+<input id="afile" class="box" type="file" accept="image/*" aria-label="Picture">
+<button class="box" type="submit">Add it</button>
+</form>
+<p id="amsg" class="note" role="status"></p>
+<h4>Added by you</h4><ul id="mine"></ul>
+<h4>Doodles</h4><div id="queue"></div>
+<button class="box" id="logout" type="button">Log out</button>
+</dialog>
+<script src="backend.js"></script>
+</body>
+</html>
